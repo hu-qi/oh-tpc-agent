@@ -1,0 +1,70 @@
+{
+  "common_patches": [
+    {
+      "id": "remove_march_native",
+      "name": "Remove -march=native",
+      "description": "Remove -march=native from configure output (not valid for cross-compilation)",
+      "pattern": "-march=native",
+      "fix_cmd": "sed -i 's/-march=native//' config/config.auto",
+      "fix_cmd_mac": "sed -i '' 's/-march=native//' config/config.auto",
+      "repos_used": ["libsharp"],
+      "applicability": "autotools"
+    },
+    {
+      "id": "disable_openmp",
+      "name": "Disable OpenMP",
+      "description": "Remove -fopenmp (libomp may not be available on OHOS)",
+      "pattern": "-fopenmp",
+      "fix_cmd": "sed -i 's/-fopenmp//' config/config.auto",
+      "fix_cmd_mac": "sed -i '' 's/-fopenmp//' config/config.auto",
+      "repos_used": ["libsharp"],
+      "applicability": "autotools"
+    },
+    {
+      "id": "fix_ar_to_llvm_ar",
+      "name": "Fix ar to llvm-ar",
+      "description": "Replace system ar with llvm-ar for OHOS cross-compilation",
+      "pattern": "ARCREATE=ar cr",
+      "fix_cmd": "sed -i 's/ARCREATE=ar cr/ARCREATE=${OHOS_SDK}/native/llvm/bin/llvm-ar cr/'",
+      "repos_used": ["libsharp"],
+      "applicability": "autotools"
+    },
+    {
+      "id": "fix_dart_ctest_paths",
+      "name": "Fix DartConfiguration.tcl paths",
+      "description": "Change BuildDirectory/SourceDirectory to relative paths for device-side ctest",
+      "pattern": "BuildDirectory: /absolute/path",
+      "fix_cmd": "sed -i 's|^BuildDirectory:.*|BuildDirectory: .|' \"$dcf\"; sed -i 's|^SourceDirectory:.*|SourceDirectory: .|' \"$dcf\"",
+      "fix_cmd_mac": "sed -i '' 's|^BuildDirectory:.*|BuildDirectory: .|' \"$dcf\"; sed -i '' 's|^SourceDirectory:.*|SourceDirectory: .|' \"$dcf\"",
+      "repos_used": ["abseil-cpp"],
+      "applicability": "cmake"
+    },
+    {
+      "id": "ohos_platform_guard",
+      "name": "Add __OHOS__ platform guard",
+      "description": "Add #ifdef __OHOS__ alongside __ANDROID__ for platform-specific code",
+      "pattern": "#ifdef __ANDROID__",
+      "fix_cmd": "Replace #ifdef __ANDROID__ with #if defined(__ANDROID__) || defined(__OHOS__)",
+      "repos_used": ["abseil-cpp", "jscrypto"],
+      "applicability": "any"
+    },
+    {
+      "id": "strip_cr_in_headers",
+      "name": "Strip Windows CR from headers",
+      "description": "Remove carriage returns from header files (causes issues with OHOS toolchain)",
+      "pattern": "\\r$ in .h files",
+      "fix_cmd": "for f in lib/*.h; do sed 's/\\r$//' \"$f\" > \"$f\".lf && mv \"$f\".lf \"$f\"; done",
+      "repos_used": ["lz4"],
+      "applicability": "any"
+    },
+    {
+      "id": "disable_unused_variables",
+      "name": "Remove unused variables",
+      "description": "Static analysis may flag unused variables that cause build failure",
+      "pattern": "unused variable warning/error",
+      "fix_cmd": "Remove the unused variable declarations",
+      "repos_used": [],
+      "applicability": "any"
+    }
+  ]
+}

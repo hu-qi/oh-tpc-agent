@@ -1,0 +1,39 @@
+{
+  "posix_to_ohos": [
+    {"from": "pthread_create/pthread_join", "to": "pthread_create/pthread_join", "note": "Supported in OHOS NDK libc++", "auto_migrate": false},
+    {"from": "dlopen/dlsym/dlclose", "to": "dlopen/dlsym/dlclose", "note": "Supported, restricted in some contexts", "auto_migrate": false},
+    {"from": "fork/exec/popen", "to": "@kit.ProcessKit", "note": "fork not available; use ProcessKit or childProcess", "auto_migrate": true},
+    {"from": "epoll_create/epoll_wait", "to": "@kit.CommonEventKit", "note": "epoll not available; use CommonEventKit", "auto_migrate": true},
+    {"from": "syslog/android_log", "to": "@kit.HiLogKit", "note": "Use hilog for logging (HiLog.info/debug/error)", "auto_migrate": true},
+    {"from": "BSD socket (connect/send/recv)", "to": "@kit.NetworkKit", "note": "Use @ohos.net.http or socket for network", "auto_migrate": true},
+    {"from": "getaddrinfo/gethostbyname", "to": "@kit.NetworkKit connection.getAddressesByName", "note": "DNS resolution via NetworkKit", "auto_migrate": true},
+    {"from": "stat/access/mkdir (POSIX)", "to": "@kit.FileKit fs.stat/fs.access/fs.mkdir", "note": "File I/O via FileKit in ArkTS layer", "auto_migrate": true},
+    {"from": "shm_open/mmap", "to": "@kit.AshmemKit", "note": "Shared memory via AshmemKit", "auto_migrate": true},
+    {"from": "__ANDROID__", "to": "__OHOS__", "note": "Platform detection macro", "auto_migrate": true},
+    {"from": "AndroidManifest.xml", "to": "module.json5", "note": "App manifest format change", "auto_migrate": true},
+    {"from": "build.gradle / pom.xml", "to": "oh-package.json5 + BUILD.gn", "note": "Build config format change", "auto_migrate": true},
+    {"from": "CMakeLists.txt (Android NDK)", "to": "CMakeLists.txt (OHOS NDK) + HPKBUILD", "note": "CMake with OHOS toolchain via HPKBUILD", "auto_migrate": false},
+    {"from": "android.widget.ImageView", "to": "Image (@ohos.arkui)", "note": "UI component mapping", "auto_migrate": true},
+    {"from": "android.net.http.HttpURLConnection", "to": "@kit.NetworkKit http.createHttp", "note": "HTTP client mapping", "auto_migrate": true},
+    {"from": "android.os.Handler", "to": "TaskPool / worker_thread", "note": "Threading model change", "auto_migrate": true},
+    {"from": "android.content.SharedPreferences", "to": "@ohos.data.preferences", "note": "Key-value storage", "auto_migrate": true},
+    {"from": "android.database.sqlite", "to": "@ohos.data.relationalStore", "note": "Database API", "auto_migrate": true}
+  ],
+  "cmake_toolchain": {
+    "file": "${OHOS_SDK}/native/build-tools/cmake/ohos.toolchain.cmake",
+    "key_vars": ["OHOS_ARCH", "OHOS_STL", "OHOS_PLATFORM"],
+    "arch_map": {
+      "armeabi-v7a": {"host": "arm-linux-ohos", "env_func": "setarm32ENV", "llvm_triple": "arm-linux-ohos"},
+      "arm64-v8a": {"host": "aarch64-linux-ohos", "env_func": "setarm64ENV", "llvm_triple": "aarch64-linux-ohos"},
+      "x86_64": {"host": "x86_64-linux-ohos", "env_func": "setx86_64ENV", "llvm_triple": "x86_64-linux-ohos"}
+    }
+  },
+  "ohos_sdk_paths": {
+    "cmake": "${OHOS_SDK}/native/build-tools/cmake/bin/cmake",
+    "ctest": "${OHOS_SDK}/native/build-tools/cmake/bin/ctest",
+    "ninja": "${OHOS_SDK}/native/build-tools/cmake/bin/ninja",
+    "hnpcli": "${OHOS_SDK}/toolchains/hnpcli",
+    "clang": "${OHOS_SDK}/native/llvm/bin/clang",
+    "ar": "${OHOS_SDK}/native/llvm/bin/llvm-ar"
+  }
+}

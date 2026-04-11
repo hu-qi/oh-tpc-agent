@@ -1,0 +1,29 @@
+{
+  "build_system_detection": [
+    {"indicator": "CMakeLists.txt", "system": "cmake", "template": "hpkbuild-cmake.sh", "buildtools": "cmake", "priority": 1},
+    {"indicator": "meson.build", "system": "meson", "template": "hpkbuild-cmake.sh", "buildtools": "cmake", "priority": 2},
+    {"indicator": "configure.ac", "system": "autotools", "template": "hpkbuild-make.sh", "buildtools": "make", "priority": 3},
+    {"indicator": "Makefile.am", "system": "autotools", "template": "hpkbuild-make.sh", "buildtools": "make", "priority": 3},
+    {"indicator": "Makefile", "system": "make", "template": "hpkbuild-make.sh", "buildtools": "make", "priority": 4},
+    {"indicator": "Cargo.toml", "system": "cargo", "template": "hpkbuild-rust.sh", "buildtools": "cargo", "priority": 5},
+    {"indicator": "BUILD.gn", "system": "gn", "template": "hpkbuild-cmake.sh", "buildtools": "cmake", "priority": 6}
+  ],
+  "hpkbuild_required_fields": ["pkgname", "pkgver", "archs", "license", "depends", "makedepends", "source"],
+  "hpkbuild_required_functions": ["prepare", "build", "package", "check", "archive", "cleanbuild"],
+  "standard_archs": ["armeabi-v7a", "arm64-v8a", "x86_64"],
+  "standard_files": {
+    "required": ["HPKBUILD", "README.md", "README_zh.md", "README.OPENSOURCE", "SHA512SUM"],
+    "optional": ["HPKCHECK", "hnp.json", "*.patch", "*_自验证报告.xlsx"],
+    "generated": ["output/"]
+  },
+  "license_spdx_map": {
+    "apache-2.0": "Apache-2.0",
+    "mit": "MIT",
+    "bsd-2-clause": "BSD-2-Clause",
+    "bsd-3-clause": "BSD-3-Clause",
+    "gpl-2.0": "GPL-2.0",
+    "gpl-3.0": "GPL-3.0",
+    "lgpl-2.1": "LGPL-2.1",
+    "mpl-2.0": "MPL-2.0"
+  }
+}
