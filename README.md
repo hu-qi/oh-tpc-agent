@@ -59,6 +59,9 @@ GITCODE_TOKEN=$TOKEN bash scripts/claim-task.sh list
 GITCODE_TOKEN=$TOKEN bash scripts/claim-task.sh claim 42 libwebsockets https://github.com/warmcat/libwebsockets C
 ```
 
+The generated issue body is aligned with the current `oh-tpc/docs` issue form:
+`.gitcode/ISSUE_TEMPLATE/领取任务.yml`.
+
 ### Step 2: Analyze Source Repo
 
 ```bash

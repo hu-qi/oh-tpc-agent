@@ -333,6 +333,9 @@ git add -A && git commit -m "feat: add API mappings and build pattern knowledge 
 ```markdown
 # 鸿蒙通用三方库适配任务认领申请
 
+## 感谢您参与鸿蒙通用三方库共建！
+请在提交前检查您选择的目标库是否已被标记为【已由XXX认领】。鸿蒙通用三方库适配清单请查阅[【下一期重点适配任务：100款待共建的核心工具 / 组件】](https://gitcode.com/oh-tpc/docs/blob/main/%E8%B7%AF%E7%BA%BF%E5%9B%BE/%E9%80%9A%E7%94%A8%E4%B8%89%E6%96%B9%E5%BA%93%E5%85%B1%E5%BB%BA%E6%B8%85%E5%8D%95.md)
+
 ## 一、目标适配库信息
 
 ### 目标库在表单中的序号
@@ -353,12 +356,13 @@ git add -A && git commit -m "feat: add API mappings and build pattern knowledge 
 ## 二、个人技能佐证材料
 
 ### 开源经历
-AI Agent 自动适配
+{{person_project}}
 
 ### 荣誉证书
+{{person_card}}
 
 ### 适配经验
-oh-tpc 社区已有 30+ 适配案例
+{{person_experience}}
 
 ## 三、任务计划
 
@@ -400,8 +404,8 @@ echo "$MANIFEST" | grep -E '^\|' | grep -v '认领' | grep -v '已完成' | grep
 done
 
 echo ""
-echo "Usage: $0 <sequence_number> <lib_name> <source_url> <language>"
-echo "Example: $0 42 libwebsockets https://github.com/warmcat/libwebsockets C"
+echo "Usage: $0 claim <sequence_number> <lib_name> <source_url> <language> [open_source_experience] [honors] [adaptation_experience]"
+echo "Example: $0 claim 42 libwebsockets https://github.com/warmcat/libwebsockets C"
 
 # Step 3: If args provided, submit Issue
 if [ $# -ge 4 ]; then
@@ -417,6 +421,9 @@ if [ $# -ge 4 ]; then
         -e "s/{{lib_name}}/$NAME/g" \
         -e "s/{{source_url}}/$SOURCE/g" \
         -e "s/{{language}}/$LANG/g" \
+        -e "s/{{person_project}}/AI Agent 自动适配 (oh-tpc-adaptation skill)/g" \
+        -e "s/{{person_card}}/暂无/g" \
+        -e "s/{{person_experience}}/oh-tpc 社区已有 30+ 适配案例作为知识库/g" \
         -e "s/{{start_date}}/$START_DATE/g" \
         -e "s/{{adapt_date}}/$ADAPT_DATE/g" \
         -e "s/{{verify_date}}/$VERIFY_DATE/g" \
@@ -778,7 +785,8 @@ git add -A && git commit -m "feat: complete SKILL.md with full workflow definiti
 **Files:**
 - Test: Full workflow on a real unclaimed library
 
-- [ ] **Step 1: Run claim** — `bash scripts/claim-task.sh 42 libwebsockets https://github.com/warmcat/libwebsockets C`
+- [ ] **Step 1: Run claim** — `bash scripts/claim-task.sh claim 42 libwebsockets https://github.com/warmcat/libwebsockets C`
+- [ ] **Step 1: Run claim** — `bash scripts/claim-task.sh claim 42 libwebsockets https://github.com/warmcat/libwebsockets C`
 
 - [ ] **Step 2: Run analyze** — `bash scripts/analyze-source.sh https://github.com/warmcat/libwebsockets`
 

@@ -54,7 +54,7 @@ for line in lines:
     
     echo ""
     echo "To claim a task:"
-    echo "  $0 claim <sequence_number> <lib_name> <source_url> <language>"
+    echo "  $0 claim <sequence_number> <lib_name> <source_url> <language> [open_source_experience] [honors] [adaptation_experience]"
     echo ""
     echo "Example:"
     echo "  $0 claim 42 libwebsockets https://github.com/warmcat/libwebsockets C"
@@ -65,6 +65,9 @@ claim_task() {
     local name="$2"
     local source="$3"
     local lang="${4:-C}"
+    local person_project="${5:-AI Agent 自动适配 (oh-tpc-adaptation skill)}"
+    local person_card="${6:-暂无}"
+    local person_experience="${7:-oh-tpc 社区已有 30+ 适配案例作为知识库}"
     
     local start_date
     start_date=$(date +%Y-%m-%d)
@@ -86,6 +89,9 @@ claim_task() {
     body="${body//\{\{lib_name\}\}/$name}"
     body="${body//\{\{source_url\}\}/$source}"
     body="${body//\{\{language\}\}/$lang}"
+    body="${body//\{\{person_project\}\}/$person_project}"
+    body="${body//\{\{person_card\}\}/$person_card}"
+    body="${body//\{\{person_experience\}\}/$person_experience}"
     body="${body//\{\{start_date\}\}/$start_date}"
     body="${body//\{\{adapt_date\}\}/$adapt_date}"
     body="${body//\{\{verify_date\}\}/$verify_date}"
@@ -131,10 +137,10 @@ case "${1:-list}" in
         ;;
     claim)
         if [ $# -lt 5 ]; then
-            echo "Usage: $0 claim <sequence_number> <lib_name> <source_url> <language>"
+            echo "Usage: $0 claim <sequence_number> <lib_name> <source_url> <language> [open_source_experience] [honors] [adaptation_experience]"
             exit 1
         fi
-        claim_task "$2" "$3" "$4" "$5"
+        claim_task "$2" "$3" "$4" "$5" "${6:-}" "${7:-}" "${8:-}"
         ;;
     *)
         echo "Unknown command: $1"

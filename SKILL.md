@@ -20,7 +20,7 @@ GITCODE_TOKEN=$TOKEN bash scripts/claim-task.sh claim 42 libwebsockets https://g
 ```
 - Fetches manifest from `oh-tpc/docs` via raw GitCode URL
 - Parses table to find unclaimed libraries (no 认领/已完成/进行中 status)
-- Renders `templates/issue-claim.md.tpl` with library info
+- Renders `templates/issue-claim.md.tpl` with library info, aligned to `oh-tpc/docs/.gitcode/ISSUE_TEMPLATE/领取任务.yml`
 - Submits Issue via GitCode API v5
 
 ### Step 2: Analyze Source (P1)
