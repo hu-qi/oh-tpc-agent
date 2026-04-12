@@ -5,5 +5,8 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Intermediate state
+.analyze-result.json
+
 # Ignore the projects directory
 projects/
